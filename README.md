@@ -96,6 +96,6 @@ streamlit run app.py
 ```
 Total Amount
 BYN: 141.70
-USD: 20.00
+USD: 40.00
 EUR: 35.90
 ```
