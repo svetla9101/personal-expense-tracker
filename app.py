@@ -1,15 +1,15 @@
 import streamlit as st
 
 from src.service import ExpenseService
-from src.storage import Storage
+from src.repository import Repository
 
 
 st.set_page_config(page_title="Expense Tracker", page_icon="💸", layout="wide")
 
 st.title("💸 Personal Expense Tracker")
 
-storage = Storage()
-service = ExpenseService(storage)
+repository = Repository()
+service = ExpenseService(repository)
 
 st.subheader("Add Expense")
 with st.form("add_expense_form", clear_on_submit=True):
@@ -17,7 +17,7 @@ with st.form("add_expense_form", clear_on_submit=True):
     with col1:
         title = st.text_input("Title")
     with col2:
-        amount = st.number_input("Amount", min_value=0.01, step=0.01, format="%.2f")
+        amount = st.number_input("Amount", min_value=0.0, step=0.01, format="%.2f")
     with col3:
         currency = st.selectbox("Currency", ["BYN", "RUB", "USD", "EUR"], index=0)
 
@@ -86,6 +86,9 @@ if expenses:
                 st.rerun()
 
     st.divider()
-    st.metric("Total Amount", f"{service.total_amount():.2f} BYN")
+    st.subheader("Total Amount")
+    totals = service.total_by_currency()
+    for currency, amount in sorted(totals.items()):
+        st.write(f"{currency}: {amount:.2f}")
 else:
     st.info("No expenses yet")

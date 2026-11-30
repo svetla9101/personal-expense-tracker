@@ -1,16 +1,13 @@
-from dataclasses import dataclass, asdict
-from datetime import date
-from typing import Optional
+from sqlalchemy import Column, String, Float
+from database import Base
 
 
-@dataclass
-class Expense:
-    id: Optional[str]
-    title: str
-    amount: float
-    category: str
-    date: str
-    currency: str = "BYN"
+class Expense(Base):
+    __tablename__ = "expenses"
 
-    def to_dict(self) -> dict:
-        return asdict(self)
+    id = Column(String, primary_key=True)
+    title = Column(String, nullable=False)
+    amount = Column(Float, nullable=False)
+    category = Column(String, nullable=False)
+    date = Column(String, nullable=False)
+    currency = Column(String, nullable=False, default="BYN")
